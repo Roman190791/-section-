@@ -1,24 +1,38 @@
 {
-  "name": "RADAR LUMIS — Акаунти та Лаве",
-  "short_name": "RADAR LUMIS",
-  "description": "Сканер акаунтів, соцмереж, гаманців, швидкого заробітку та Lumis-модулів",
+  "id": "/index.html",
+  "name": "LUMIS 2040 — ШІ-Ядро",
+  "short_name": "LUMIS 2040",
+  "description": "Автономне ШІ-Ядро з 3D-головою, голосом і базою знань",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#060c19",
-  "theme_color": "#060c19",
+  "background_color": "#040914",
+  "theme_color": "#040914",
   "orientation": "portrait-primary",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
