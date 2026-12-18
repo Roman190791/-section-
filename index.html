@@ -4,17 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>LUMIS 2040 // STUDIO</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
   <style>
     :root {
       --bg-main: #061019;
       --bg-panel: #0b1926;
       --bg-card: #0f2233;
+      --bg-input: #081521;
       --border: #193752;
+      --border-bright: rgba(0, 210, 255, 0.45);
       --accent: #00d2ff;
       --accent-dim: rgba(0, 210, 255, 0.14);
       --text-main: #e6f1fa;
       --text-muted: #7c9ab5;
       --success: #00e676;
+      --danger: #ff5252;
+      --warning: #ffab40;
     }
 
     * {
@@ -35,7 +41,7 @@
 
     /* Верхня панель стану */
     .topbar {
-      height: 52px;
+      height: 56px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       padding: 0 16px;
@@ -57,11 +63,17 @@
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--success);
       box-shadow: 0 0 8px var(--success);
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .badge-count {
@@ -71,18 +83,18 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* Основний макет: навігація зліва + робочий простір */
+    /* Основний макет */
     .layout {
       display: flex;
       flex: 1;
-      min-height: calc(100vh - 52px);
+      min-height: calc(100vh - 56px);
     }
 
     .sidebar {
-      width: 210px;
+      width: 220px;
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
       padding: 16px 10px;
@@ -102,7 +114,19 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      flex-shrink: 0;
     }
 
     .nav-item:hover {
@@ -113,7 +137,7 @@
     .nav-item.active {
       background: var(--accent-dim);
       color: var(--accent);
-      border-color: rgba(0, 210, 255, 0.4);
+      border-color: var(--border-bright);
     }
 
     /* Робоча зона */
@@ -128,7 +152,7 @@
       display: none;
       flex-direction: column;
       gap: 16px;
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -141,36 +165,46 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .card-title {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    /* Чисті поля вводу без зайвих кнопок */
-    .input-group {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
+    /* Елементи форм */
     input[type="text"],
+    input[type="password"],
+    select,
     textarea {
       width: 100%;
-      background: var(--bg-main);
+      background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       color: var(--text-main);
       font-size: 14px;
       outline: none;
       transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus,
+    input:focus,
+    select:focus,
     textarea:focus {
       border-color: var(--accent);
     }
@@ -178,6 +212,96 @@
     input::placeholder,
     textarea::placeholder {
       color: var(--text-muted);
+    }
+
+    /* Кнопки */
+    .btn {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #041019;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: #29dbff;
+      color: #041019;
+    }
+
+    .btn-soft {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: var(--border-bright);
+    }
+
+    .btn-danger {
+      background: rgba(255, 82, 82, 0.12);
+      color: var(--danger);
+      border-color: rgba(255, 82, 82, 0.35);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Фільтри категорій у Ядрі */
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .cat-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: var(--border-bright);
     }
 
     /* Список бази знань */
@@ -194,7 +318,7 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .kb-item-header {
@@ -206,7 +330,7 @@
 
     .kb-topic {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       line-height: 1.35;
       word-break: break-word;
@@ -215,7 +339,7 @@
     .kb-tag {
       font-size: 11px;
       color: var(--text-muted);
-      background: var(--bg-main);
+      background: var(--bg-input);
       border: 1px solid var(--border);
       padding: 2px 8px;
       border-radius: 6px;
@@ -226,8 +350,116 @@
     .kb-fact {
       color: var(--text-main);
       font-size: 13.5px;
-      line-height: 1.45;
+      line-height: 1.48;
       word-break: break-word;
+    }
+
+    /* Списки ботів та каналів */
+    .entity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entity-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .entity-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .entity-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .entity-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: monospace;
+      word-break: break-all;
+    }
+
+    /* Студія медіа-контейнер */
+    .media-stage {
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .media-stage img,
+    .media-stage video {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.2s linear;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Тост-сповіщення замість alert() */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Адаптація під смартфон */
@@ -252,12 +484,17 @@
 
       .nav-item {
         white-space: nowrap;
-        padding: 8px 14px;
+        padding: 8px 12px;
         font-size: 13px;
+        gap: 6px;
       }
 
       .workspace {
         padding: 14px 12px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -270,72 +507,87 @@
       <span class="status-dot"></span>
       <span>LUMIS 2040 // STUDIO</span>
     </div>
-    <div class="badge-count" id="kbCounter">БАЗА: 0</div>
+    <div class="badge-group">
+      <div class="badge-count" id="kbCounter">БАЗА: 0</div>
+    </div>
   </header>
 
   <div class="layout">
-    <!-- Ліва навігація без зайвого шуму -->
+    <!-- Навігація 5 модулів -->
     <nav class="sidebar" id="mainNav">
-      <button class="nav-item active" data-target="screen-core">1. Ядро</button>
-      <button class="nav-item" data-target="screen-studio">2. Студія</button>
-      <button class="nav-item" data-target="screen-console">3. Пульт</button>
-      <button class="nav-item" data-target="screen-profile">4. Профіль</button>
-      <button class="nav-item" data-target="screen-wallet">5. Гаманець</button>
+      <button class="nav-item active" data-target="screen-core">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+        <span>1. Ядро</span>
+      </button>
+
+      <button class="nav-item" data-target="screen-studio">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <span>2. Студія</span>
+      </button>
+
+      <button class="nav-item" data-target="screen-console">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>3. Пульт</span>
+      </button>
+
+      <button class="nav-item" data-target="screen-profile">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>4. Профіль</span>
+      </button>
+
+      <button class="nav-item" data-target="screen-wallet">
+        <svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+        <span>5. Гаманець</span>
+      </button>
     </nav>
 
     <!-- Робоча зона -->
     <main class="workspace">
-      
-      <!-- ЕКРАН 1: ЯДРО (Автономна база знань) -->
+
+      <!-- ЕКРАН 1: ЯДРО -->
       <section class="module-screen active" id="screen-core">
         <div class="card">
-          <div class="card-title">База знань LUMIS 2040</div>
-          <div class="input-group">
-            <input type="text" id="kbSearchInput" placeholder="Пошук або запит для автопоповнення (Enter)...">
+          <div class="card-header">
+            <div class="card-title">База знань, Розмовник та Словники</div>
+            <span style="font-size:12px; color:var(--text-muted);" id="kbFilteredLabel">Показано: 0</span>
           </div>
+          <input type="text" id="kbSearchInput" placeholder="Швидкий пошук по базі або нова тема для автозбору (Enter)...">
+          <div class="cat-pills" id="kbCategoryPills"></div>
         </div>
-
-        <div class="kb-list" id="kbList">
-          <!-- Сюди рендеряться записи з core.js -->
-        </div>
+        <div class="kb-list" id="kbList"></div>
+        <button class="btn btn-soft" id="kbLoadMoreBtn" style="display:none; width:100%;">Показати ще 50 записів</button>
       </section>
 
       <!-- ЕКРАН 2: СТУДІЯ -->
       <section class="module-screen" id="screen-studio">
-        <div class="card">
-          <div class="card-title">Студія контенту</div>
-          <p style="color: var(--text-muted); font-size: 14px;">Модуль генерації постів і сценаріїв на основі бази знань. Підключимо на наступному кроці.</p>
-        </div>
+        <div id="studioContainer"></div>
       </section>
 
       <!-- ЕКРАН 3: ПУЛЬТ -->
       <section class="module-screen" id="screen-console">
-        <div class="card">
-          <div class="card-title">Пульт керування</div>
-          <p style="color: var(--text-muted); font-size: 14px;">Налаштування API-ключів пошуковиків та розкладу автогенерації.</p>
-        </div>
+        <div id="consoleContainer"></div>
       </section>
 
       <!-- ЕКРАН 4: ПРОФІЛЬ -->
       <section class="module-screen" id="screen-profile">
-        <div class="card">
-          <div class="card-title">Профіль системи</div>
-          <p style="color: var(--text-muted); font-size: 14px;">Параметри агента та підключені канали публікацій.</p>
-        </div>
+        <div id="profileContainer"></div>
       </section>
 
       <!-- ЕКРАН 5: ГАМАНЕЦЬ -->
       <section class="module-screen" id="screen-wallet">
-        <div class="card">
-          <div class="card-title">Гаманець та ліміти</div>
-          <p style="color: var(--text-muted); font-size: 14px;">Облік токенів та витрат на запити до пошуковиків.</p>
-        </div>
+        <div id="walletContainer"></div>
       </section>
 
     </main>
   </div>
 
-  <!-- Підключення логіки -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
